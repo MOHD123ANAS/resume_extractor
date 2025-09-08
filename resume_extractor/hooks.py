@@ -5,6 +5,20 @@ app_description = "Resume Extractor"
 app_email = "mohammedanas18025@gmail.com"
 app_license = "mit"
 
+
+doc_events = {
+    "Job Applicant": {
+        "after_insert": "resume_extractor.automation.resume_extractor.update_job_applicant_from_resume",
+        "on_update": "resume_extractor.automation.resume_extractor.update_job_applicant_from_resume"
+    }
+}
+after_migrate = [
+    "resume_extractor.patches.remove_mandatory_job_application.execute"
+]
+after_install = [
+    "resume_extractor.install.after_install",
+    "resume_extractor.patches.remove_mandatory_job_application.execute"
+]
 # Apps
 # ------------------
 
